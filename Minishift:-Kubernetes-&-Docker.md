@@ -7,8 +7,7 @@ On top of that, we have Minishift. This is the management layer that controls Ku
 So now that's all out of the way, I've got a few commands below which I've been running to sort out my Minishift problems.
 
 Config related commands:
-`
---Check out the config file. I used this to figure out what clusters I have that Minishift created
+`--Check out the config file. I used this to figure out what clusters I have that Minishift created
 kubectl config view
 
 --Not sure exactly what this shows, but it returns a record of something
