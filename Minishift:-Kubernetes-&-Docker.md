@@ -8,15 +8,15 @@ So now that's all out of the way, I've got a few commands below which I've been 
 
 Config related commands:
 `
-# Check out the config file. I used this to figure out what clusters I have that Minishift created
+--Check out the config file. I used this to figure out what clusters I have that Minishift created
 kubectl config view
 
-# Not sure exactly what this shows, but it returns a record of something
+--Not sure exactly what this shows, but it returns a record of something
 kubectl get all
 
-# Just returns the host connection. I don't use this information anywhere that I know off
+--Just returns the host connection. I don't use this information anywhere that I know off
 kubectl cluster-info
 
-# How to delete a cluter!
+--How to delete a cluster!
 kubectl config unset clusters.<name of cluster>
 `
