@@ -64,3 +64,20 @@ To make sure Minishift uses the correct VM, which it should do by default. I thi
 Tell Minishift to use a specific Virtual Switch:
 
 `minishift config set hyperv-virtual-switch "Default Switch"`
+
+
+#Console Access
+You can also access the console from another machine on the local network. 
+Don't do what I did and try to access it over http - it doesn't work with the default configuration. Instead I went on a goose chase to add in firewall rules and netsh commands to add rules which doesn't work.
+
+In the end, make sure you use https:// to access it along with the port number - it should work. 
+Also, use the Ip address of the VM directly from the networked computer, the external Hyper V Network witch you create seems to expose this directly on the local network (which blew my mind).
+
+Finally, I'll add the netsh commands here just in case, as it took me a while to figure out which ones worked
+
+Add a rule to grant access from to the VM Ip and port:
+`netsh interface portproxy add v4tov4 listenport=8443 connectaddress=10.0.0.13 connectport=8443
+
+These just reset all rules, and show them to you
+`netsh interface portproxy show all
+`netsh interface portproxy reset
